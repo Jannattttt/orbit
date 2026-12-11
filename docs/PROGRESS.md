@@ -1,10 +1,10 @@
 # Orbit — Development Progress
 
-Last updated: 2026-12-10  
-Current milestone: **Step 4 — Project documentation (final review and commit pending)**  
+Last updated: 2026-12-11\
+Current milestone: **Step 6 — Project Configuration (6.8 pending commit and push confirmation)**\
 Current release target: Core MVP first, then Expanded MVP.
 
-This document records development status, not product requirements or implementation instructions. Completion of a planning document does not mean its features have been implemented. Status below is based on the developer's reports and the documentation prepared in this conversation; the live repository has not been independently inspected.
+This document records verified development status, developer-approved decisions, and pending milestones. The onboarding review checked the live repository. Application implementation remains pending.
 
 ## 1. Planning baseline
 
@@ -15,7 +15,7 @@ This document records development status, not product requirements or implementa
 - [x] Design the logo and select online UI inspiration (developer reported); use written screen specifications where references are unavailable. Figma is not required.
 - [x] Prepare expanded screen specifications for Dashboard, Projects, My Issues, All Issues, Backlog, Teams and Settings.
 - [x] Define a staged product scope: Core MVP, Expanded MVP, and future enhancements.
-- [ ] Reconcile the actual local DESIGN.md, updated requirements, technical architecture and AI instructions; resolve any consequential discrepancies with the developer.
+- [x] Review the local design, product, architecture and AI instructions with the developer. Record the approved decisions and follow-up wording in Section 5.
 
 Assignment 006 (theoretical questions) was deferred during the earlier planning phase. Do not treat it as completed.
 
@@ -26,10 +26,10 @@ Assignment 006 (theoretical questions) was deferred during the earlier planning 
 | 1 | Development environment | Complete — developer reported |
 | 2 | Project initialization | Complete — developer reported |
 | 3 | Version control | Complete — developer reported |
-| 4 | Project documentation | In progress — final review and commit pending |
-| 5 | AI assistant configuration | Pending |
-| 6 | Project configuration | Pending |
-| 7 | Foundational packages | Pending |
+| 4 | Project documentation | Complete — developer confirmed |
+| 5 | AI Assistant Configuration | Complete — onboarding reviewed and accepted |
+| 6 | Project Configuration | 6.1–6.7 complete, 6.8 pending developer confirmation |
+| 7 | Foundational Packages | Upcoming — awaits Step 6.8 and implementation approval |
 | 8 | Folder structure | Pending |
 | 9 | Design system | Pending |
 | 10 | Application development | Pending |
@@ -51,7 +51,7 @@ Assignment 006 (theoretical questions) was deferred during the earlier planning 
 
 Keep `main` stable, use `develop` for integration, and create focused `feature/*` branches when approved. Verify the active branch and working tree before any Git operation.
 
-### Step 4 — Project documentation (current)
+### Step 4 — Project documentation
 
 - [x] Prepare the initial project documentation starter kit.
 - [x] Prepare expanded DESIGN.md screen specifications in the conversation; developer has been incorporating them locally.
@@ -62,7 +62,7 @@ Keep `main` stable, use `develop` for integration, and create focused `feature/*
 - [x] Confirm all revised files are present at the expected repository paths and the developer has reviewed them.
 - [x] Review the actual local DESIGN.md and other documentation for conflicting scope, terminology, permissions, routes, and business rules.
 - [x] Verify Markdown reference paths and ensure reference images committed to GitHub are permitted for redistribution.
-- [ ] Review Git status/diff, then commit and push the documentation to `develop` with developer approval.
+- [x] Complete the documentation milestone (developer confirmed). Local Git inspection found documentation commit `fbc56c5` at both `develop` and the locally recorded `origin/develop`.
 
 Expected documentation layout:
 
@@ -78,24 +78,45 @@ orbit/
     design-references/ # optional approved reference images
 ```
 
-Do not mark Step 4 complete merely because these files have been drafted. Confirm the local review, commit and push first. No commit or push of this documentation revision has been reported yet.
+### Step 5 — AI Assistant Configuration
 
-### Step 5 — AI assistant configuration
+- [x] Install Codex (developer confirmed) and verify workspace access through read-only inspection.
+- [x] Confirm Codex recognizes the repository-root `AGENTS.md` instructions supplied in the session. Verify the project instruction file on disk.
+- [x] Configure tool permissions and approval boundaries (developer confirmed). Onboarding operated within the managed workspace permissions.
+- [x] Complete read-only onboarding, covering project documentation, design assets, installed and planned dependencies, starter code, configuration, and Git state.
+- [x] Review and accept the onboarding report (developer confirmed). Record the approved decisions in Section 5.
 
-- [ ] Select the actual coding assistant and verify its available features.
-- [ ] Configure project instructions or the tool-specific adapter for AGENTS.md if needed.
-- [ ] Configure repository search/indexing and appropriate exclusions using supported settings.
-- [ ] Configure tool permissions and approval boundaries. Instruction files are not security controls.
-- [ ] Run read-only onboarding using SETUP-AI.md (if retained) and the current documentation; verify that the assistant can identify installed versus planned dependencies, current state, scope and next task.
-- [ ] Review its onboarding report and resolve outstanding discrepancies before granting edit approval.
+Local repository search was exercised during onboarding. Custom indexing and exclusion settings were outside the verification scope.
 
-### Step 6 — Project configuration
+### Step 6 — Project Configuration
 
-- [ ] Inspect existing package.json, lockfile, TypeScript, Vite and ESLint configuration.
-- [ ] Configure approved formatting, linting and import aliases as needed.
-- [ ] Run relevant existing checks and record actual results.
+- [x] **6.1 — Starter project cleanup.** Removed the Vite starter UI, styles and asset references. The missing `hero.png`, `react.svg`, and `vite.svg` import issue is resolved. Orbit's logo and authentication illustration remain present.
+- [x] **6.2 — Prettier configuration.** Added Prettier `3.10.2`, its configuration and ignore file, formatting scripts, and VS Code formatting settings.
+- [x] **6.3 — ESLint configuration.** Applied `eslint-config-prettier` `10.2.0` last in the flat config to disable conflicting formatting rules. The lint check passed.
+- [x] **6.4 — TypeScript configuration.** Verified the root project references and typecheck script. Both TypeScript configurations now explicitly set `strict: true`.
+- [x] **6.5 — Import aliases.** Mapped `@/*` to `src` in TypeScript and `@` to the same directory in Vite. Typecheck and build resolved the aliased imports in `src/main.tsx`.
+- [x] **6.6 — Application metadata.** Set the Orbit title, description, application name, and theme color. The production build resolved the favicon reference and copied the PNG intact.
+- [x] **6.7 — Baseline verification.** Completed the read-only configuration review and ran the five checks below.
+- [ ] **6.8 — Version Control.** Pending developer confirmation that the Step 6 changes have been committed and pushed.
 
-### Step 7 — Foundational packages
+#### Baseline command results — 2026-12-10
+
+| Command | Actual result |
+| --- | --- |
+| `npm list --depth=0` | Exit 0. Confirmed the installed top-level dependencies, including Prettier `3.10.2`, `eslint-config-prettier` `10.2.0`, TypeScript `6.0.3`, and Vite `8.4.2`. |
+| `npm run format:check` | Exit 0. All matched files passed the Prettier check. |
+| `npm run lint` | Exit 0. ESLint reported no diagnostics. |
+| `npm run typecheck` | Exit 0. `tsc -b --pretty` reported no diagnostics. |
+| `npm run build` | Exit 0. TypeScript and Vite built the production bundle in `dist/`. |
+
+#### Applied review corrections — verified 2026-12-11
+
+- Git ignores `.env` and `.env.*`, including `.env.local`, `.env.production`, and `.env.test`. The `!.env.example` exception allows a nonsecret example to be tracked. `coverage/` is also ignored, and `.vscode/settings.json` is eligible for version control. These rules were verified with `git check-ignore`. [.gitignore](../.gitignore)
+- Both the application and tooling TypeScript configurations explicitly set `"strict": true`. The root configuration references both. [App configuration](../tsconfig.app.json) · [Tooling configuration](../tsconfig.node.json) · [Root configuration](../tsconfig.json)
+
+The npm results above are from the original baseline review. The follow-up verified the applied corrections by inspecting the files and checking Git ignore rules.
+
+### Step 7 — Foundational Packages
 
 - [ ] Install/configure approved foundational packages: Tailwind CSS, React Router and Lucide React, following the selected versions and architecture.
 - [ ] Adopt shadcn/ui and feature-specific packages only when needed and approved.
@@ -104,7 +125,6 @@ Do not mark Step 4 complete merely because these files have been drafted. Confir
 ### Step 8 — Folder structure
 
 - [ ] Establish the initial feature-based structure described in ARCHITECTURE.md without creating unnecessary empty abstractions.
-- [ ] Clean approved starter assets and add Orbit's logo/favicon.
 - [ ] Establish initial entry points and shared component locations.
 
 ### Step 9 — Design system
@@ -127,7 +147,7 @@ The milestones below follow the dependency sequence in ARCHITECTURE.md and relea
 
 | Milestone | Planned deliverables | Status |
 | --- | --- | --- |
-| C1 — Development foundation | Complete setup Steps 4–8; documentation, AI onboarding, tooling, approved packages and structure | Pending |
+| C1 — Development foundation | Complete setup Steps 4–8; documentation, AI onboarding, tooling, approved packages and structure | Steps 4–5 and assignments 6.1–6.7 complete. Step 6.8 and Steps 7–8 pending. |
 | C2 — Design system and shell | Step 9, shared primitives, themes, routing, responsive sidebar and header | Pending |
 | C3 — Local identity and data foundation | Domain types and validation, seed fixtures, versioned storage, session and permissions; login, registration, demo and sign-out flows | Pending |
 | C4 — Basic teams and projects | Basic member/team records, eligible membership, project creation/editing, directory and overview | Pending |
@@ -141,10 +161,10 @@ The milestones below follow the dependency sequence in ARCHITECTURE.md and relea
 | --- | --- | --- |
 | E1 — Project planning and shared domain extensions | Project brief, health, membership details, subtasks, blockers/risks, resource links, milestones and activity recording | Pending |
 | E2 — Advanced issue views | Personal tabs, urgency groups, pinned issues, inline updates, multi-facet filters, grouping, bulk actions, column visibility and density | Pending |
-| E3 — Backlog planning | Triage/refinement, project-and-refinement-scoped ranking, promotion to Todo, accessible ordering | Pending |
+| E3 — Backlog planning | Triage/refinement, project-and-refinement-scoped ranking, promotion to Todo, refinement warnings, accessible ordering | Pending |
 | E4 — Team management | Team details, member/leadership safeguards, scoped projects and issues, workload counts, activity and team settings | Pending |
 | E5 — Functional dashboard | Donut chart, calendar, condensed milestone timeline, blockers/risks, recent activity, filters and drill-downs | Pending |
-| E6 — Expanded settings | Workspace configuration, labels, system theme, user preferences, regional/display settings, safe data resets and About Orbit | Pending |
+| E6 — Expanded settings | Workspace configuration, reusable workspace labels, system theme, user preferences, regional/display settings, safe demo and preference resets, and About Orbit | Pending |
 | E7 — Release readiness | Feature acceptance tests, responsive/accessibility review, build checks, README/documentation and approved deployment | Pending |
 
 Introduce shared activity, label and preference infrastructure earlier if required by an approved core dependency. A dashboard layout may be prototyped earlier with clearly identified fixture data, but functional widgets must use actual canonical application records.
@@ -173,13 +193,30 @@ Before marking a feature complete:
 - [ ] Explain the changes and remaining limitations to the developer.
 - [ ] Obtain approval before marking the task complete and recording progress.
 
-Core and Expanded MVP acceptance criteria are defined in PRODUCT.md; testing strategy is defined in ARCHITECTURE.md. No lint, build, test or repository inspection results for the current codebase have been reported yet. Do not infer that planned dependencies have been installed or proposed folders created.
+Core and Expanded MVP acceptance criteria are defined in PRODUCT.md, and testing strategy is defined in ARCHITECTURE.md. The setup verification results are recorded under Step 6. Application tests and browser verification remain pending.
 
 ## 5. Current task and next action
 
-**Current task:** finish Step 4 by replacing this file in `docs/`, reconciling the local documentation, reviewing the diff and committing/pushing to `develop` with approval.
+**Current assignment** — Step 6.8, Version Control. Assignments 6.1–6.7 are complete. Step 6.8 awaits developer confirmation of the commit and push.
 
-**Next task after Step 4 is confirmed complete:** Step 5 — select/configure the AI assistant and run read-only onboarding. Do not install packages, alter configuration or start feature implementation during documentation review.
+**Upcoming milestone** — Step 7, Foundational Packages. It follows Step 6.8 and awaits developer approval to proceed.
+
+### Approved onboarding decisions
+
+1. Use simulated local profile selection for sign-in without collecting or storing real passwords. Seed demo personas that can exercise Admin, Manager and Member permissions.
+2. Support normal Kanban workflow transitions in Core MVP. Add refinement warnings in Expanded MVP and apply them consistently when unready backlog issues move into active development.
+3. Exclude archived projects from active-work views. Authorized users may access archived records read-only through explicit archive views or filters. Block team archiving until its active projects have been archived or reassigned.
+4. Derive risks from issue risk flags, blocker information, overdue issues and project health. Use the existing issue and project models.
+5. Include workspace-wide reusable labels in Expanded MVP. Defer advanced label customization, registered account deletion, workspace deletion and registered workspace data resets.
+6. Review the remaining proposed permission, reporting, date-filter and activity-retention defaults before implementing the affected features.
+7. Address the missing Vite starter assets and their imports in Step 6. Resolved in assignment 6.1.
+
+### Documentation follow-ups before the affected features
+
+- Specify local profile selection and the seeded permission personas in the authentication requirements and design. The authentication reference depicts a password field. [Product authentication](PRODUCT.md#51-authentication-and-workspace-access) · [Authentication design](DESIGN.md#authentication-pages)
+- State the Expanded MVP timing and transition scope wherever the backlog promotion warning is specified. [Product backlog](PRODUCT.md#57-backlog) · [Kanban and backlog ranking](ARCHITECTURE.md#71-kanban-and-backlog-ranking) · [Backlog promotion design](DESIGN.md#11-moving-issues-into-active-development)
+- Specify read-only archive access through explicit views or filters and add the active-project guard to team archiving. [Workspace, teams and memberships](PRODUCT.md#81-workspace-teams-and-memberships) · [Simulated authorization and access](ARCHITECTURE.md#5-simulated-authorization-and-access) · [Team creation and management](DESIGN.md#5-team-creation-and-management)
+- Clarify the source of manually flagged risks in Team Overview, the scope of future label customization, and the deferral of account deletion and registered workspace resets. [Team blockers and risks](DESIGN.md#team-blockers-and-risks) · [Future enhancements](PRODUCT.md#11-future-enhancements--outside-initial-mvp) · [Account actions](DESIGN.md#account-actions) · [Workspace Danger Zone](DESIGN.md#workspace-danger-zone) · [Local data management](DESIGN.md#local-data-management)
 
 **Schedule:** the previous 4–6 week target is now provisional for the Core MVP only. Reassess after the core workflow is verified. No completion date is committed for the Expanded MVP. Proceed one approved task at a time.
 
@@ -192,6 +229,10 @@ Core and Expanded MVP acceptance criteria are defined in PRODUCT.md; testing str
 | 2026-12-10 | Revise PRODUCT.md | Revised file prepared; developer confirmed completion of replacement/review task. |
 | 2026-12-10 | Revise ARCHITECTURE.md and AGENTS.md | Revised files prepared; developer proceeded to subsequent tasks. Local copies and diffs not verified. |
 | 2026-12-10 | Revise PROGRESS.md | Revised tracker prepared. Local replacement, final review and documentation commit/push pending. |
+| 2026-12-10 | Complete Step 4 — Project documentation | Developer confirmed completion. Local Git inspection verified documentation commit `fbc56c5` at `develop` and the locally recorded `origin/develop`. |
+| 2026-12-10 | Complete Step 5 — AI Assistant Configuration | Developer confirmed Codex installation and permission setup and accepted the read-only onboarding report. Onboarding verified instruction recognition, installed starter dependencies and unresolved asset imports. The developer approved the decisions recorded in Section 5. |
+| 2026-12-10 | Complete Step 6.1–6.7 — Project Configuration and baseline verification | Developer completed the configuration assignments. The read-only baseline review verified the starter cleanup and successful results for all five npm commands. |
+| 2026-12-11 | Verify Step 6 review corrections | Confirmed the applied Git ignore rules and explicit TypeScript strict settings. Step 6.8 remains pending developer confirmation of the commit and push. |
 
 ## 7. Task log template
 
