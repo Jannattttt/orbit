@@ -34,6 +34,7 @@ Before planning, read the relevant sections of the four project documents and in
 ## 4. Technical implementation rules
 
 - Follow `docs/ARCHITECTURE.md`. The baseline stack is React, TypeScript, Vite, Tailwind CSS with semantic CSS variables, React Router and Lucide React, introduced in the approved setup sequence. Other libraries are introduced only at their relevant approved milestones. Use npm and retain its lockfile.
+- Apply the [dependency boundaries](docs/ARCHITECTURE.md#32-dependency-boundaries) and [import, export and naming conventions](docs/ARCHITECTURE.md#33-import-export-and-naming-conventions) when adding or reviewing modules.
 - Use functional components and hooks, follow the Rules of Hooks, prefer composition, semantic HTML and readable TypeScript. Keep feature-specific code within its feature and share genuinely reusable components. Avoid speculative abstractions.
 - Use strict typing and runtime validation at input/storage boundaries. Avoid unnecessary `any`, non-null assertions and unsafe casts. Do not suppress lint or type errors or weaken validation to make checks pass.
 - Separate presentation, business rules, application services and persistence. Use a centralized storage adapter; do not scatter direct localStorage calls across UI components.

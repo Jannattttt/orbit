@@ -1,7 +1,7 @@
 # Orbit — Development Progress
 
 Last updated: 2026-12-11\
-Current milestone: **Step 7 — Foundational Packages (7.6 pending commit and push confirmation)**\
+Current milestone: **Step 8 — Folder Structure (8.9 pending commit and push confirmation)**\
 Current release target: Core MVP first, then Expanded MVP.
 
 This document records verified development status, developer-approved decisions, and pending milestones. The onboarding review checked the live repository. Application implementation remains pending.
@@ -29,9 +29,9 @@ Assignment 006 (theoretical questions) was deferred during the earlier planning 
 | 4 | Project documentation | Complete — developer confirmed |
 | 5 | AI Assistant Configuration | Complete — onboarding reviewed and accepted |
 | 6 | Project Configuration | Complete — commit `4566dd9` |
-| 7 | Foundational Packages | 7.1–7.5 complete, 7.6 pending developer confirmation |
-| 8 | Folder Structure | Upcoming — awaits Step 7.6 and implementation approval |
-| 9 | Design system | Pending |
+| 7 | Foundational Packages | Complete — commit `89a1da9` |
+| 8 | Folder Structure | 8.1–8.8 complete, 8.9 pending developer confirmation |
+| 9 | Design System | Upcoming — awaits Step 8.9 and implementation approval |
 | 10 | Application development | Pending |
 
 ### Step 1 — Development environment
@@ -123,9 +123,9 @@ The npm results above are from the original baseline review. The follow-up verif
 - [x] **7.3 — Lucide React.** Added named icon imports for temporary navigation and the project test action. Decorative icons use `aria-hidden` alongside visible text.
 - [x] **7.4 — shadcn/ui.** Initialized Radix Nova (`radix-nova`) and added Button, Card and Input. The configuration uses a neutral base and CSS variables. `src/index.css` maps the light and dark variables to Tailwind tokens through `@theme inline`. [components.json](../components.json) · [index.css](../src/index.css)
 - [x] **7.5 — Foundational Package Verification.** Completed the read-only review of package compatibility, configuration and build output. The developer reviewed and approved the report.
-- [ ] **7.6 — Version Control.** Pending developer confirmation that the Step 7 changes have been committed and pushed.
+- [x] **7.6 — Version Control.** The developer confirmed the commit and push. Commit `89a1da9` (`Integrating foundational frontend packages`) is at `develop` and the locally recorded `origin/develop`.
 
-[`src/App.tsx`](../src/App.tsx) is a temporary integration test for routes, navigation, icons and the generated components. The project-name input uses local state and its button displays a test alert.
+Step 7 exercised routes, navigation, icons and generated components in a temporary integration screen. See Step 8 for the current location of the test and application routing.
 
 #### Installed packages verified in Step 7.5
 
@@ -166,16 +166,51 @@ The review checked source, installed package metadata and build output. Browser 
 - Decide between the integration test's Geist font and the proposed Plus Jakarta Sans typography during design system work.
 - Apply Orbit's approved semantic design tokens when the design system is implemented.
 - Check the overlapping accordion keyframes in `tw-animate-css` and `shadcn/tailwind.css` when adopting animated primitives. The Step 7.5 build emitted neither accordion keyframe.
-- Add a visible active-navigation treatment when building the workspace shell.
+- Refine active-navigation styling during workspace shell design. Step 8 provides a provisional active-link treatment.
 - Verify keyboard navigation, focus visibility and control activation in a browser during the applicable accessibility review.
 - Extract `buttonVariants` to a shared `.ts` module when a future component needs it. Keep the Fast Refresh rule enabled.
 
 ### Step 8 — Folder Structure
 
-- [ ] Establish the initial feature-based structure described in ARCHITECTURE.md without creating unnecessary empty abstractions.
-- [ ] Establish initial entry points and shared component locations.
+- [x] **8.1 — Architecture and Folder Organization.** Established the hybrid feature-based structure with separate application composition, layouts, features, shared UI and infrastructure. Empty planned directories are reserved for later approved work. [Folder ownership](ARCHITECTURE.md#3-application-layers-and-folder-ownership)
+- [x] **8.2 — Application-Level Structure.** Centralized application metadata in `app.config.ts`. `main.tsx` mounts React and composes `AppProviders`, which supplies the single `BrowserRouter`. `App.tsx` delegates routing to `AppRouter`. [App configuration](../src/app/config/app.config.ts) · [Providers](../src/app/providers/AppProviders.tsx) · [Root component](../src/App.tsx)
+- [x] **8.3 — Shared Components and Utilities.** Added reusable `PageHeader` and `EmptyState` components alongside the generated UI primitives and shared `cn` helper. [PageHeader](../src/components/common/PageHeader.tsx) · [EmptyState](../src/components/feedback/EmptyState.tsx) · [Class helper](../src/lib/utils.ts)
+- [x] **8.4 — Feature Module Structure.** Organized primary page modules for auth, dashboard, projects, issues, My Issues, backlog, teams and settings. My Issues owns its presentation under `features/my-issues/pages/` and will consume the shared issue model when the data layer is implemented. [My Issues page](../src/features/my-issues/pages/MyIssuesPage.tsx)
+- [x] **8.5 — Types, Services and Data Layer.** Added a React-independent `localStorage` adapter with typed `get`, `set` and `remove` operations using `StorageResult`. [Storage adapter](../src/services/storage/localStorage.ts) · [Storage result type](../src/services/storage/storage.types.ts)
+- [x] **8.6 — Routing Structure and Placeholder Pages.** Composed the primary placeholder routes, redirects and wildcard 404 in `AppRouter`. The authentication and workspace layouts render their child pages through `Outlet`. [AppRouter](../src/app/router/AppRouter.tsx) · [Auth layout](../src/layouts/AuthLayout.tsx) · [Workspace layout](../src/layouts/WorkspaceLayout.tsx)
+- [x] **8.7 — Import Conventions and Architectural Boundaries.** Documented dependency boundaries and import, export and naming conventions. Applied the approved type-only React imports in Button, Card and Input, stylesheet import ordering, and My Issues page relocation. [Dependency boundaries](ARCHITECTURE.md#32-dependency-boundaries) · [Module conventions](ARCHITECTURE.md#33-import-export-and-naming-conventions)
+- [x] **8.8 — Architecture Verification.** Completed the read-only review and automated checks below. The developer approved the report, which identified no blocking source corrections.
+- [ ] **8.9 — Version Control.** Pending developer confirmation of the Step 8 commit and push. The verification found 19 untracked scaffold files to include in the intended commit.
 
-### Step 9 — Design system
+#### Current scaffold
+
+The layouts and feature pages are provisional. `DashboardPage.tsx` contains the temporary project-name input and test alert. `WorkspaceLayout` includes provisional active-link styling, and workspace routes are intentionally unprotected at this stage. [Dashboard test](../src/features/dashboard/pages/DashboardPage.tsx) · [Workspace navigation](../src/layouts/WorkspaceLayout.tsx)
+
+#### Step 8.8 verification results
+
+| Command | Actual result |
+| --- | --- |
+| `npm list --depth=0` | Exit 0. Confirmed the approved installed top-level packages. |
+| `npm run format:check` | Exit 0. All matched files passed Prettier. |
+| `npm run lint` | Exit 0. ESLint reported no diagnostics. |
+| `npm run typecheck` | Exit 0. TypeScript reported no diagnostics. |
+| `npm run build` | Exit 0. Vite transformed 2,418 modules and emitted the production bundle in `dist/`. |
+| `git diff HEAD --check` | Exit 0. No whitespace errors reported. |
+
+Static inspection covered 25 TypeScript files, one stylesheet and 33 local references. It found zero circular dependencies, zero unresolved local imports and zero architectural boundary violations. The comparison with commit `89a1da9` confirmed the previous tooling configuration, foundational packages and approved branding assets. The build copied the approved favicon intact.
+
+Browser navigation, visual rendering, keyboard behavior, live Fast Refresh and storage operations remain untested. The storage findings come from source inspection.
+
+#### Deferred considerations
+
+- Consider centralized route path constants as routing and navigation grow. Give the standalone 404 page a primary heading during accessibility refinement.
+- Resolve typography and apply Orbit's semantic design tokens when building the responsive application shell in Step 9. [Design tokens and layout](DESIGN.md#proposed-tokens-verify-contrast-in-context)
+- Add simulated authentication, permissions and workspace route protection at the approved local identity milestone.
+- Introduce authoritative domain models, repositories and shared state management with the relevant approved feature work.
+- Add versioned, profile-scoped persistence and runtime validation over the existing storage adapter at the persistence milestone. [Persistence architecture](ARCHITECTURE.md#8-persistence-and-simulated-identity)
+- Introduce automated testing infrastructure at the approved milestones. [Verification strategy](ARCHITECTURE.md#13-verification-strategy)
+
+### Step 9 — Design System
 
 - [ ] Implement semantic design tokens, typography, spacing, borders and light/dark themes.
 - [ ] Build approved shared UI primitives and responsive layout foundations.
@@ -195,7 +230,7 @@ The milestones below follow the dependency sequence in ARCHITECTURE.md and relea
 
 | Milestone | Planned deliverables | Status |
 | --- | --- | --- |
-| C1 — Development foundation | Complete setup Steps 4–8; documentation, AI onboarding, tooling, approved packages and structure | Steps 4–6 and assignments 7.1–7.5 complete. Step 7.6 and Step 8 pending. |
+| C1 — Development foundation | Complete setup Steps 4–8; documentation, AI onboarding, tooling, approved packages and structure | Steps 4–7 and assignments 8.1–8.8 complete. Step 8.9 awaits commit and push confirmation. |
 | C2 — Design system and shell | Step 9, shared primitives, themes, routing, responsive sidebar and header | Pending |
 | C3 — Local identity and data foundation | Domain types and validation, seed fixtures, versioned storage, session and permissions; login, registration, demo and sign-out flows | Pending |
 | C4 — Basic teams and projects | Basic member/team records, eligible membership, project creation/editing, directory and overview | Pending |
@@ -241,13 +276,13 @@ Before marking a feature complete:
 - [ ] Explain the changes and remaining limitations to the developer.
 - [ ] Obtain approval before marking the task complete and recording progress.
 
-Core and Expanded MVP acceptance criteria are defined in PRODUCT.md, and testing strategy is defined in ARCHITECTURE.md. The setup verification results are recorded under Steps 6 and 7. Application tests and browser verification remain pending.
+Core and Expanded MVP acceptance criteria are defined in PRODUCT.md, and testing strategy is defined in ARCHITECTURE.md. The setup verification results are recorded under Steps 6–8. Application tests and browser verification remain pending.
 
 ## 5. Current task and next action
 
-**Current assignment** — Step 7.6, Version Control. Assignments 7.1–7.5 are complete. Step 7.6 awaits developer confirmation of the commit and push.
+**Current assignment** — Step 8.9, Version Control. Assignments 8.1–8.8 are complete, and the developer approved the architecture review. Step 8.9 awaits confirmation of the commit and push.
 
-**Upcoming milestone** — Step 8, Folder Structure. It follows Step 7.6 and awaits developer approval to proceed.
+**Upcoming milestone** — Step 9, Design System, follows Step 8.9 and awaits developer approval to proceed.
 
 ### Approved onboarding decisions
 
@@ -282,7 +317,9 @@ Core and Expanded MVP acceptance criteria are defined in PRODUCT.md, and testing
 | 2026-12-10 | Complete Step 6.1–6.7 — Project Configuration and baseline verification | Developer completed the configuration assignments. The read-only baseline review verified the starter cleanup and successful results for all five npm commands. |
 | 2026-12-11 | Verify Step 6 review corrections | Confirmed the applied Git ignore rules and explicit TypeScript strict settings. Step 6.8 remains pending developer confirmation of the commit and push. |
 | 2026-12-11 | Complete Step 6.8 — Version Control | Verified Step 6 commit `4566dd9` at `develop` and the locally recorded `origin/develop`. Step 6 is complete. |
-| 2026-12-11 | Complete Steps 7.1–7.5 — Foundational Packages and verification | The developer completed the integration and approved the review and intentional favicon revision. All five npm commands exited successfully. Step 7.6 awaits commit and push confirmation. |
+| 2026-12-11 | Complete Steps 7.1–7.5 — Foundational Packages and verification | The developer completed the integration and approved the review and intentional favicon revision. All five npm commands exited successfully. |
+| 2026-12-11 | Complete Step 7.6 — Version Control | The developer confirmed the commit and push. Local Git inspection verified `89a1da9` at `develop` and the locally recorded `origin/develop`. Step 7 is complete. |
+| 2026-12-11 | Complete Steps 8.1–8.8 — Folder Structure and architecture verification | The developer approved the read-only review. All five npm checks passed, and static inspection found zero cycles, unresolved local imports or boundary violations. Step 8.9 awaits commit and push confirmation. |
 
 ## 7. Task log template
 

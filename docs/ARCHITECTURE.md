@@ -43,13 +43,17 @@ No production backend, database, external authentication provider, file-storage 
 
 ## 3. Application layers and folder ownership
 
+Orbit uses a hybrid feature-based architecture. Features own product-specific code. Application composition, layouts, shared code and infrastructure have separate directories.
+
 ```text
 src/
-  app/                 # router, providers, startup and composition
+  app/                 # router, providers, configuration and composition
   assets/              # application logo and runtime assets
   components/          # shared UI primitives and feature-neutral composites
     ui/                # buttons, dialogs, inputs, table primitives, etc.
+  hooks/               # reusable cross-feature hooks
   layouts/             # auth shell, workspace shell, settings layouts
+  lib/                 # shared library helpers such as shadcn's cn re-export
   features/
     auth/              # simulated registration, login, demo, logout
     workspace/         # workspace info, membership and labels
@@ -73,7 +77,7 @@ src/
 
 This is a target ownership map, not a requirement to create all folders now. A feature may contain `components/`, `pages/`, `hooks/`, `services/`, `schemas/`, `types/` and `utils/` as needed. Add folders when there is actual code to own. Tests can be colocated with features. Keep design reference images in `docs/design-references/`, not runtime assets.
 
-Shared issue components and rules belong to the issues feature; the consuming pages compose them with their own scope and presentation. Shared project membership, milestone and label rules must not be reimplemented inside each page. Keep generic UI independent of product domain types where practical. Avoid circular feature imports; use explicit public feature entry points if they become useful.
+Shared issue components and rules belong to the issues feature. Consuming pages compose them with their own scope and presentation. Reuse shared project membership, milestone and label rules across pages. Keep generic UI independent of product domain types where practical.
 
 ### 3.1. Data flow
 
@@ -88,6 +92,33 @@ Route / page
 ```
 
 A successful mutation updates authoritative state and all derived views. Application commands own multi-record changes and activity creation. Components do not call localStorage directly, implement authorization independently, or persist derived statistics. Reads use selectors/queries over the same records. Keep pure calculations separate from I/O.
+
+### 3.2. Dependency boundaries
+
+- Application routing may import feature page entry points and layouts. Layouts may consume shared components and application configuration.
+- Features may consume shared components, utilities, hooks, types and infrastructure services. Keep a feature's implementation private. Introduce an explicit public interface when another feature has a justified need for access, such as reusing shared issue UI.
+- Keep shared components independent of feature implementations. Keep infrastructure and storage services independent of React UI. Application configuration stays independent of its consumers.
+- Keep the import graph acyclic. Consumers of shared entities use the authoritative model and records defined in [Domain model](#4-domain-model) and [State ownership](#61-ownership).
+
+### 3.3. Import, export and naming conventions
+
+Use relative imports for closely related files within a feature or module, `@/` for imports across architectural directories, and package names for external dependencies. Avoid long relative traversals. Use `import type` for type-only declarations and the `type` modifier for type specifiers in mixed imports.
+
+Generally group imports in this order while preserving meaningful side-effect ordering, including the CSS cascade.
+
+1. External packages.
+2. Application configuration and shared types.
+3. Shared components, services, hooks and utilities.
+4. Feature modules.
+5. Relative imports.
+6. Stylesheets and other side-effect imports, where appropriate.
+
+Prefer named exports for custom components, layouts, feature pages, hooks, utilities, services and types. Preserve the default export of `App.tsx` and generated shadcn/ui export conventions. Keep `buttonVariants` local to `button.tsx` as in the approved Fast Refresh correction. If a future consumer needs it, extract it to a separate TypeScript module and keep the lint rule enabled. Avoid unnecessary barrel files and wildcard exports.
+
+- Use PascalCase for custom React component and page names and filenames. Preserve generated shadcn/ui names and filenames.
+- Use camelCase for hooks and utilities, with hook names starting with `use`.
+- Use descriptive `.config.ts` and `.types.ts` filenames where appropriate.
+- Use lowercase or kebab-case feature folders.
 
 ## 4. Domain model
 
