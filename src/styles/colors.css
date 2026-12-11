@@ -1,0 +1,85 @@
+:root {
+  --brand-lavender: #c4b5fd;
+  --brand-purple: #6941c6;
+  --brand-deep-purple: #30205d;
+
+  --background: #f7f7fa;
+  --foreground: #20212b;
+  --card: #ffffff;
+  --card-foreground: #20212b;
+  --popover: #ffffff;
+  --popover-foreground: #20212b;
+  --primary: #6941c6;
+  --primary-foreground: #ffffff;
+  --primary-hover: #5834ab;
+  --secondary: #eeedf3;
+  --secondary-foreground: #20212b;
+  --muted: #eeedf3;
+  --muted-foreground: #626477;
+  --accent: #f0ebff;
+  --accent-foreground: #6941c6;
+  --border: #e2e3ea;
+  --input: #85879a;
+  --ring: #6941c6;
+  --destructive: #b91c1c;
+  --destructive-foreground: #ffffff;
+
+  --success: #166534;
+  --success-background: #dcfce7;
+  --warning: #92400e;
+  --warning-background: #fef3c7;
+  --danger: #b91c1c;
+  --danger-background: #fee2e2;
+  --info: #1d4ed8;
+  --info-background: #dbeafe;
+
+  --chart-1: oklch(0.87 0 0);
+  --chart-2: oklch(0.556 0 0);
+  --chart-3: oklch(0.439 0 0);
+  --chart-4: oklch(0.371 0 0);
+  --chart-5: oklch(0.269 0 0);
+}
+
+.dark {
+  --background: #111116;
+  --foreground: #f4f4f7;
+  --card: #18181f;
+  --card-foreground: #f4f4f7;
+  --popover: #18181f;
+  --popover-foreground: #f4f4f7;
+  --primary: #b9a5f5;
+  --primary-foreground: #211735;
+  --primary-hover: #c9b9ff;
+  --secondary: #262631;
+  --secondary-foreground: #f4f4f7;
+  --muted: #262631;
+  --muted-foreground: #a6a8b8;
+  --accent: #302542;
+  --accent-foreground: #d4c5ff;
+  --border: #2e2e38;
+  --input: #686a7d;
+  --ring: #b9a5f5;
+  --destructive: #fca5a5;
+  --destructive-foreground: #3d1d25;
+
+  --success: #86efac;
+  --success-background: #163524;
+  --warning: #fcd34d;
+  --warning-background: #392a13;
+  --danger: #fca5a5;
+  --danger-background: #3d1d25;
+  --info: #93c5fd;
+  --info-background: #172d45;
+}
+
+:root,
+.dark {
+  --sidebar: var(--card);
+  --sidebar-foreground: var(--foreground);
+  --sidebar-primary: var(--primary);
+  --sidebar-primary-foreground: var(--primary-foreground);
+  --sidebar-accent: var(--accent);
+  --sidebar-accent-foreground: var(--accent-foreground);
+  --sidebar-border: var(--border);
+  --sidebar-ring: var(--ring);
+}

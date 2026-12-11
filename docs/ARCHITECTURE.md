@@ -208,7 +208,7 @@ Activity records are appended only for successful relevant domain mutations, inc
 - Theme: `light`, `dark`, `system`; density: `compact`, `comfortable`.
 - Preference records are scoped to local profile and user. View-specific preferences override global defaults when set. Avoid persisting transient search/selection unless approved.
 - Pin pairs are unique per user/issue. Pins reference existing issues; pinning does not change actual issue priority, rank or due date. Hide inaccessible pins and clean up pins for deleted issues. The pinned area can show separate shortcuts without creating duplicate records or counts.
-- Device-level fallback appearance may be used on public routes; active user preferences take precedence inside the app.
+- The browser-level appearance is available before authentication and applies across routes. Once profile preferences are implemented, the active user's theme takes precedence inside the app. Use the browser preference as the fallback when an active user theme is unavailable.
 - Regional preferences format dates/timestamps. For initial urgency calculations use the device calendar date, as specified in PRODUCT.md. Do not imply that changing a display timezone changes deadline calculations. Only expose options that actually work.
 
 ### 4.6. Relationships and integrity
@@ -323,7 +323,8 @@ Retain the original Orbit-owned namespace, with per-profile isolation made expli
 | `orbit:profiles` | Minimal local profile directory (simulated identifiers, no credentials) |
 | `orbit:session` | Current simulated active profile/user reference |
 | `orbit:data:<profileId>` | Versioned domain envelope for one local profile or explicit demo profile |
-| `orbit:preferences` | Versioned map of preferences scoped by profile ID and user ID; optional public appearance default |
+| `orbit:preferences` | Planned versioned map of preferences scoped by profile ID and user ID |
+| `orbit:theme` | Browser-level appearance preference used by Step 9.5 and reserved as the public fallback when profile preferences are introduced |
 
 `orbit:data:<profileId>` contains `schemaVersion`, `workspaceId`, normalized collections, issue key counters and other approved domain metadata. Choose one canonical location for pins (domain envelope, keyed by user) and preferences (preferences envelope); do not duplicate them. A single domain envelope supports coherent multi-record changes. Include a deterministic demo profile ID and seed only when the corresponding key is absent. Registration creates a fresh local profile/workspace and initial administrator, not a real online account. Demo/reset operations must never touch registered profile envelopes.
 
@@ -431,6 +432,34 @@ Build UI primitives once: button, input/select, dialog, drawer, popover, tabs, c
 Names are suggested ownership boundaries, not mandatory component files. Prefer composition and simple props over excessive generic wrappers. A full-page issue view and drawer share issue content and editing logic; on small screens show an accessible full-screen experience. Reuse table/filter infrastructure but allow My Issues and Backlog to retain their distinct purposes.
 
 Use semantic HTML, accessible names, keyboard focus, escape-to-close where appropriate, focus restoration, non-drag alternatives, responsive layouts, and readable status indicators with text/icons as well as color. Charts require accessible text/legend and equivalent drill-down controls. Include accurate loading/empty/no-results/error/restricted states, not decorative placeholders for unfinished features. Validate input and show feedback close to the relevant control.
+
+### 11.1. Appearance provider
+
+`AppProviders` renders `ThemeProvider` above its single `BrowserRouter` so public and workspace routes use the same theme. The provider module owns the React context and exposes `useTheme()` as its public hook. The hook returns `theme`, `resolvedTheme` and `setTheme(theme)`, and reports misuse outside the provider. `Theme` is `light`, `dark` or `system`. `ResolvedTheme` is `light` or `dark`.
+
+Initialize the selected preference from the validated string at `orbit:theme` using the typed storage adapter. Missing, invalid or unreadable values fall back to `system`. System Default resolves through `matchMedia('(prefers-color-scheme: dark)')` and uses Light when the media query API is unavailable. The provider subscribes to query changes only in System Default mode and removes the listener when that mode ends or the provider unmounts, including React StrictMode's development cleanup. An explicit Light or Dark choice resolves directly.
+
+`setTheme(theme)` applies the selection for the current session and returns the adapter's `StorageResult<void>`. Store the selected preference, including `system` when selected. A failed write leaves the session choice usable and is reported by the temporary Settings control. Step 9.5 reads and writes only `orbit:theme`. Future profile preferences belong in `orbit:preferences` and take precedence for that profile. Keep the browser preference as the public fallback without mirroring the same choice into both records.
+
+The inline `index.html` bootstrap reads the same key with the same accepted values and fallback. Before React mounts, it toggles the root `dark` class and sets `color-scheme`. The bootstrap only applies the initial DOM appearance. The provider takes over synchronization after React mounts, preserves unrelated root classes, and updates `theme-color` from the computed `--background` token once CSS is available. The static HTML metadata provides the initial fallback. First-paint behavior also depends on stylesheet loading and browser rendering.
+
+### 11.2. Responsive and keyboard foundations
+
+Follow the [responsive and accessibility standards](DESIGN.md#responsive-standards). Use CSS breakpoints and intrinsic sizing for layout. Keep scrolling inside a labelled region when a view needs two-dimensional presentation. Check minimum sizes alongside viewport maxima on portalled overlays, including text enlargement and short landscape viewports.
+
+`AppRouter` uses page metadata for route titles. Its skip link leads to the active `main` landmark, which has the stable `main-content` ID and a programmatic tab stop. On client-side page changes, reset scroll and move focus to the destination main. Initial direct loads and redirects from the root leave focus in its normal starting position. Query, fragment, theme and overlay state changes within a page preserve focus. Let Radix manage modal focus containment and trigger restoration. Revisit route focus and scroll restoration when implementing full-page issue detail and nested settings.
+
+Verify representative pages and primitives at 320, 375, 640, 768, 1024, 1280 and 1536 CSS pixels in both themes. Include keyboard-only navigation, coarse pointer, reduced motion, forced colors, text enlargement, spacing overrides, and constrained dialog and menu scrolling. Record viewport, text scaling, and actual browser zoom separately. Inspect accessible names, roles and states where tools permit. Accessibility-tree inspection and automated checks cover selected behaviors. A conformance assessment also needs assistive-technology testing, cross-browser checks, and complete feature workflows.
+
+The Step 9.8 scaffold checks used headless Chrome, CSS viewport resizing, root font enlargement, text-spacing overrides and accessibility-tree inspection. Actual browser zoom, screen-reader operation, other browser engines and physical touch devices remain to be checked.
+
+### 11.3. Development design system showcase
+
+`src/dev/design-system/DesignSystemPage.tsx` composes foundations, component, iconography and interaction examples from its `components/` directory. It consumes the shared UI primitives, branding and the app-wide appearance provider. The examples use local component state and fixture text. The page links to the existing Settings selector and displays resolved appearance for reference.
+
+`AppRouter` registers and lazy-loads `/dev/design-system` inside Vite's `import.meta.env.DEV` branch. It retains the normal skip target and route-title behavior, including when the lazy content is loading. Production builds omit the route and its module graph, so the path uses the normal not-found page. The main stylesheet (`src/index.css`) excludes `src/dev` from Tailwind's automatic source detection. The showcase utility stylesheet scans the showcase directory and references `src/styles/theme.css`, the shared definitions also loaded by the main stylesheet. Put showcase-only styling and fixture utilities in the development module graph so they stay out of production CSS.
+
+Add representative examples when introducing reusable components where appropriate. Keep showcase dependencies directed toward the public application and shared UI interfaces. Keep feature modules, repositories and workspace data outside the examples. Verify interactions with actual shared components, switch appearance through Settings, and check a production preview of the showcase path alongside a scan of the build output.
 
 ## 12. Implementation sequence and dependency gates
 

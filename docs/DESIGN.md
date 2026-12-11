@@ -2,28 +2,250 @@
 
 Brand: minimalist, professional, modern, refined, geometric typography, light purple, slightly rounded, no gradients and no heavy shadows. Tagline: Keep your team in sync. Logo and UI reference will be provided. Use approved assets and reference when provided; do not copy proprietary assets or invent a replacement logo. Implement directly in code; no Figma milestone required.
 
-## Proposed tokens (verify contrast in context)
-| Role | Light | Dark |
-|---|---|---|
-| Background | #F7F7FA | #111116 |
-| Surface | #FFFFFF | #18181F |
-| Border | #E2E3EA | #2E2E38 |
-| Primary text | #20212B | #F4F4F7 |
-| Secondary text | #626477 | #A6A8B8 |
-| Primary action | #6941C6 | #B9A5F5 |
-| On primary | #FFFFFF | #211735 |
-| Active background | #F0EBFF | #302542 |
+## Semantic color tokens
 
-Brand lavender #C4B5FD, deep purple #30205D. Semantic starting hues: success #16A34A, warning #D97706, danger #DC2626, information #2563EB; choose accessible foreground/background variants for each theme. Do not rely only on colour to convey status.
+The approved palette lives in [`src/styles/colors.css`](../src/styles/colors.css). Light values are declared in `:root` and dark overrides in `.dark`. [`src/styles/theme.css`](../src/styles/theme.css) imports the palette and maps it through Tailwind CSS 4's `@theme inline`, including the semantic names shared with shadcn/ui. The application loads this theme through [`src/index.css`](../src/index.css).
 
-Proposed font: Plus Jakarta Sans, sans-serif. Display 32/700, page title 24/600, section 20/600, card 16/600, body 14/400, labels 12/500, caption 12/400. Spacing multiples of 4px; radius 4/6/8/12px. Use semantic CSS variables for theming, consistent Tailwind utilities, and avoid ad hoc component-specific colours. Verify focus indicators and contrast; aim for WCAG AA.
+| Brand token | Value |
+| --- | --- |
+| `brand-lavender` | `#C4B5FD` |
+| `brand-purple` | `#6941C6` |
+| `brand-deep-purple` | `#30205D` |
+
+| Token | Light | Dark | Role |
+| --- | --- | --- | --- |
+| `background` | `#F7F7FA` | `#111116` | Page canvas |
+| `foreground` | `#20212B` | `#F4F4F7` | Primary text |
+| `card` | `#FFFFFF` | `#18181F` | Card surfaces |
+| `card-foreground` | `#20212B` | `#F4F4F7` | Card text |
+| `popover` | `#FFFFFF` | `#18181F` | Popover surfaces |
+| `popover-foreground` | `#20212B` | `#F4F4F7` | Popover text |
+| `primary` | `#6941C6` | `#B9A5F5` | Primary action fill |
+| `primary-foreground` | `#FFFFFF` | `#211735` | Primary action text |
+| `primary-hover` | `#5834AB` | `#C9B9FF` | Primary action hover fill |
+| `secondary` | `#EEEDF3` | `#262631` | Secondary action fill |
+| `secondary-foreground` | `#20212B` | `#F4F4F7` | Secondary action text |
+| `muted` | `#EEEDF3` | `#262631` | Subdued surfaces and fills |
+| `muted-foreground` | `#626477` | `#A6A8B8` | Secondary text |
+| `accent` | `#F0EBFF` | `#302542` | Active navigation and accent surfaces |
+| `accent-foreground` | `#6941C6` | `#D4C5FF` | Text and icons on accent surfaces |
+| `border` | `#E2E3EA` | `#2E2E38` | Decorative separators |
+| `input` | `#85879A` | `#686A7D` | Control boundary |
+| `ring` | `#6941C6` | `#B9A5F5` | Focus indicator |
+| `destructive` | `#B91C1C` | `#FCA5A5` | Destructive action emphasis or fill |
+| `destructive-foreground` | `#FFFFFF` | `#3D1D25` | Text on a solid destructive fill |
+
+The `sidebar` token follows `card`, and `sidebar-foreground` follows `foreground`. The sidebar action, accent, border and focus tokens follow their corresponding semantic roles in each theme. The current `chart-1` through `chart-5` values are retained until visualization colors are approved.
+
+| Status | Foreground token | Light | Dark | Background token | Light | Dark |
+| --- | --- | --- | --- | --- | --- |
+| Success | `success` | `#166534` | `#86EFAC` | `success-background` | `#DCFCE7` | `#163524` |
+| Warning | `warning` | `#92400E` | `#FCD34D` | `warning-background` | `#FEF3C7` | `#392A13` |
+| Danger | `danger` | `#B91C1C` | `#FCA5A5` | `danger-background` | `#FEE2E2` | `#3D1D25` |
+| Info | `info` | `#1D4ED8` | `#93C5FD` | `info-background` | `#DBEAFE` | `#172D45` |
+
+Use `border` for subtle separation and `input` where the boundary identifies a control. Use status foregrounds on their paired backgrounds and pair color with text or an icon. Verify contrast in context, including focus, hover and translucent fills.
+
+## Typography
+
+Orbit uses Plus Jakarta Sans for headings and body text in every theme. [`src/styles/typography.css`](../src/styles/typography.css) imports the local `@fontsource-variable/plus-jakarta-sans` package and defines the Tailwind CSS 4 typography tokens. [`src/index.css`](../src/index.css) loads those tokens through the shared theme and applies `font-sans` globally with normal body typography. `font-heading` uses the same family. The stack starts with `Plus Jakarta Sans Variable`, followed by `ui-sans-serif`, `system-ui`, and `sans-serif`. Technical content can use Tailwind's existing `font-mono` fallback stack.
+
+| Role | Size | Weight | Line height | Tailwind utilities |
+| --- | --- | --- | --- | --- |
+| Display | `2rem` (32px) | 700 | `2.5rem` (40px) | `text-display font-bold` |
+| Page title | `1.5rem` (24px) | 600 | `2rem` (32px) | `text-page-title font-semibold` |
+| Section heading | `1.25rem` (20px) | 600 | `1.75rem` (28px) | `text-section-heading font-semibold` |
+| Card heading | `1rem` (16px) | 600 | `1.5rem` (24px) | `text-card-heading font-semibold` |
+| Body | `0.875rem` (14px) | 400 | `1.375rem` (22px) | `text-body font-normal` |
+| Body medium | `0.875rem` (14px) | 500 | `1.375rem` (22px) | `text-body font-medium` |
+| Label | `0.75rem` (12px) | 500 | `1rem` (16px) | `text-label font-medium` |
+| Caption | `0.75rem` (12px) | 400 | `1.125rem` (18px) | `text-caption font-normal` |
+
+Choose heading elements by document hierarchy and apply the visual role through classes. Keep important content at body size or larger, use rem-based sizing for text resizing, and allow text containers to grow as content wraps. Use `tabular-nums` for aligned numerical data where supported. Controls inherit the shared font family. The Input retains 16px text below the medium breakpoint and uses the body token at larger sizes.
+
+Generated primitives use length-hinted Tailwind utilities when passing semantic sizes through `cn`, so font sizes and text colors merge independently. These utilities reference the same size and line-height tokens as the named typography classes.
+
+<a id="proposed-tokens-verify-contrast-in-context"></a>
+
+## Spacing, sizing, borders and elevation
+
+[`src/styles/tokens.css`](../src/styles/tokens.css) defines the component dimensions, radii and elevation tokens. [`src/styles/theme.css`](../src/styles/theme.css) imports it alongside the separate palette and typography stylesheets. Tailwind CSS 4 generates the utilities from these tokens.
+
+### Spacing
+
+Use Tailwind's existing `0.25rem` (4px) spacing unit. Prefer utilities with steps `1`, `2`, `3`, `4`, `5`, `6`, `8`, `10`, `12` and `16` for 4, 8, 12, 16, 20, 24, 32, 40, 48 and 64px respectively at a 16px root font size. Use these conventions as defaults and adapt them to content and layout needs.
+
+| Use | Spacing | Example utility |
+| --- | --- | --- |
+| Icon and text or label and input | 8px | `gap-2` |
+| Form fields or dashboard grid items | 16px | `gap-4` |
+| Compact card padding | 12px | `p-3` |
+| Standard card padding | 16px | `p-4` |
+| Spacious card padding | 24px | `p-6` |
+| Page sections | 24px | `gap-6` |
+| Page padding | 16px on narrow screens, 24px from `md` | `p-4 md:p-6` |
+
+### Component sizing
+
+| Role | Size | Tailwind utility |
+| --- | --- | --- |
+| Compact control | `1.75rem` (28px) | `min-h-control-compact`, `size-control-compact` for icon-only controls |
+| Small control | `2rem` (32px) | `min-h-control-small`, `size-control-small` for icon-only controls |
+| Default control | `2.25rem` (36px) | `min-h-control-default`, `size-control-default` for icon-only controls |
+| Large control | `2.5rem` (40px) | `min-h-control-large`, `size-control-large` for icon-only controls |
+| Touch-friendly control | `2.75rem` (44px) | `min-h-control-touch`, `size-control-touch` for icon-only controls |
+| Standard table row | `2.75rem` (44px) minimum | `min-h-table-row` |
+| Compact table row | `2.25rem` (36px) minimum | `min-h-table-row-compact` |
+| Small avatar | `1.5rem` (24px) | `size-avatar-small` |
+| Default avatar | `2rem` (32px) | `size-avatar-default` |
+| Large avatar | `2.5rem` (40px) | `size-avatar-large` |
+| Progress track | `0.375rem` (6px) or `0.5rem` (8px) | `h-progress-compact` or `h-progress-default` |
+
+Use minimum heights for text controls and rows so content can grow with wrapping and browser text resizing. In native tables, apply the row sizing standard to cell content where needed. Use the 44px target for primary touch controls. The existing default and large Buttons, default Input and workspace navigation use it when the primary pointer is coarse. Choose a touch-sized control where dense variants would make interaction difficult. Keep the Input's 16px narrow-screen typography.
+
+Button and Input reference the same sizing tokens with variable utilities such as `min-h-(--spacing-control-default)` and `size-(--spacing-control-default)`. This lets `cn` recognize the sizing properties and merge caller overrides.
+
+### Radius and borders
+
+| Radius token | Value | Tailwind utility | Default use |
+| --- | --- | --- | --- |
+| `--radius-sm` | `0.25rem` (4px) | `rounded-sm` | Small badges and indicators |
+| `--radius-md` | `0.375rem` (6px) | `rounded-md` | Buttons, inputs and navigation items |
+| `--radius-lg` | `0.5rem` (8px) | `rounded-lg` | Cards, panels and empty states |
+| `--radius-xl` | `0.75rem` (12px) | `rounded-xl` | Dialogs and larger containers |
+
+Use `rounded-full` for avatars, pills and progress tracks where appropriate. Tailwind's larger radii remain available. Generated components use the same `rounded-*` utilities as custom components.
+
+Use a 1px semantic `border` for cards and panels and a 1px `input` border where a boundary identifies a control. Use dashed borders for suitable empty states and drop areas. Use the semantic `ring` color for clearly visible 2px keyboard focus indicators and the destructive tokens for validation errors. Verify contrast in context against the WCAG AA target, including focus and validation states.
+
+### Elevation
+
+Use borders for default separation. Reserve visible elevation for floating controls, dropdowns, popovers and overlays as appropriate. The semantic shadow utilities use the current theme's values, with light values on `:root` and dark values under `.dark`. `shadow-none` and the standard Tailwind shadow utilities remain available.
+
+| Utility | Light | Dark |
+| --- | --- | --- |
+| `shadow-subtle` | `0 1px 2px rgb(32 33 43 / 6%)` | `0 1px 2px rgb(0 0 0 / 20%)` |
+| `shadow-floating` | `0 4px 12px rgb(32 33 43 / 10%)` | `0 4px 12px rgb(0 0 0 / 28%)` |
+| `shadow-overlay` | `0 12px 32px rgb(32 33 43 / 14%)` | `0 12px 32px rgb(0 0 0 / 40%)` |
 
 ## Layout and components
-Desktop: persistent sidebar + top bar + main content with optional issue detail panel. 
-Tablet: collapsible sidebar and scrollable board. 
-Mobile: drawer navigation and full-screen issue details. Use responsive layout without horizontal overflow except intentionally scrollable views.
+
+### Responsive standards
+
+Use Tailwind CSS 4's default mobile-first breakpoints and CSS layout utilities. The values below assume the standard 16px root size. Base styles must work at 320 CSS pixels.
+
+| Range | Starts at | Intended workspace shell |
+| --- | --- | --- |
+| Base | 320px support floor | Accessible drawer navigation below `md` |
+| `sm` | 640px (`40rem`) | Drawer navigation |
+| `md` | 768px (`48rem`) | Compact or collapsible sidebar below `lg` |
+| `lg` | 1024px (`64rem`) | Expanded sidebar when space permits, with a persistent header |
+| `xl` | 1280px (`80rem`) | Expanded sidebar and persistent header |
+| `2xl` | 1536px (`96rem`) | Expanded sidebar and persistent header |
+
+These shell rules apply when the corresponding layouts are built. The provisional workspace uses wrapping top navigation. Theme selection stays exclusively in Settings → Personal Preferences → Appearance at every size.
+
+- Dashboard widgets stack as space tightens and use responsive grids when room permits. Project cards and lists reflow with their content. Keep essential issue columns available and provide an accessible alternative to dense tables. Give tables and Kanban boards their own labelled scroll region when a two-dimensional layout is necessary.
+- Present issue details in a desktop side panel or on a full page. Use a full-screen presentation on mobile. When authentication is implemented, use an illustration on the left with the form on the right on desktop, and put the form first on mobile. Stack Settings sections at narrow widths.
+- Let flex and grid children shrink and wrap long names, labels and identifiers. Allow text controls to grow vertically where their contents can wrap. Single-line fields scroll their value internally, while text areas wrap multiline input. Preserve 16px narrow-screen field text at the standard root size. Keep dialogs within the viewport with internal scrolling, and keep portalled menus and Select lists within the available space. Reflow in portrait and landscape without masking page overflow.
 
 Use existing components before building new ones. Reuse buttons, forms, dialogs, dropdowns, status and priority indicators, avatars, empty states. Include keyboard alternatives to drag/drop and clear accessible names for icon buttons. Handle loading, empty, no-results, success, error and permission-denied states. Respect reduced motion.
+
+### Accessibility baseline
+
+Target [WCAG 2.2 Level AA](https://www.w3.org/TR/WCAG22/). Check normal text at 4.5:1 and large text at 3:1 against its background. Check essential control boundaries, state indicators and graphics at 3:1 against adjoining colors where the non-text criterion applies. Verify actual pairs in both themes. Communicate selected, invalid and other meaningful states through semantics and visible indicators as well as color.
+
+- Use a descriptive document title, one page-level heading, one main landmark and labelled navigation where present. Put “Skip to main content” first in keyboard order and make it visible on focus. Keep focus visible and clear of sticky headers and overlays. Preserve the DOM's logical focus order and Radix focus containment, Escape and trigger restoration. The Settings group uses its visible legend and native radio names and states. Announce operating system appearance changes in System Default and announce persistence failures separately. Explicit choices already have native radio feedback.
+- Give controls visible labels and matching accessible names. Associate requirements, instructions and validation messages with their controls. Explain errors and recovery in text. Preserve read-only and disabled semantics, native checkbox and radio states, and descriptive names for icon-only actions. Respect forced colors and reduced motion.
+- Prefer at least 44 by 44 CSS pixels for touch targets. The AA minimum is 24 by 24 CSS pixels unless one of the [target-size exceptions](https://www.w3.org/TR/WCAG22/#target-size-minimum) applies, including sufficient spacing, an equivalent target, inline text, an unmodified user-agent control or an essential presentation. Measure the actual activation region, including a clickable label where applicable.
+- Keep browser zoom available and preserve content and function at 200% text size. Verify reflow at 320 CSS pixels, including long content and text-spacing overrides of 1.5 line height, 2 times font size between paragraphs, 0.12em letter spacing, and 0.16em word spacing. Keep genuinely two-dimensional scrolling inside the component.
+
+### Accessibility for future features
+
+Provide named, keyboard-accessible move and reorder actions on boards, with an equivalent single-pointer option that works without dragging. Use native table semantics, associated headers and `aria-sort` on the sorted header, with named sort buttons. Supply text summaries or data tables for charts and keep drill-downs accessible without color or hover. Keep responsive filters and contextual actions reachable by keyboard and touch, with visible applied-filter and selection state.
+
+Use actionable validation messages, preserve input after failures, and give direct access to invalid fields. Announce meaningful loading and status changes without repeating adjacent text. Empty states should describe what is empty and offer a relevant next action when available. Use toasts for supplemental feedback and keep important details discoverable in the view. Label dialogs and mobile drawers, retain keyboard focus while modal, and return it to the trigger or the next logical control on dismissal.
+
+### Core UI primitives
+
+Orbit's Radix Nova primitives live in [`src/components/ui/`](../src/components/ui/). They inherit the global Plus Jakarta Sans family and use the shared typography, spacing, size, radius, semantic color and elevation tokens. Use the existing `cn` helper for `className` overrides. In merged class lists, length-hint semantic text sizes and use variable utilities for custom dimensions and elevation, such as `min-h-(--spacing-control-default)` and `shadow-(--elevation-floating)`. This keeps size, color and shadow overrides independent.
+
+| Primitive | Supported styles and behavior |
+| --- | --- |
+| Button | `default` (primary), `secondary`, `outline`, `ghost`, `link` and `destructive`. Default, extra-small, small and large text and icon sizes. Hover, active, keyboard focus, invalid and disabled states. Give icon-only buttons an accessible name and hide decorative icons from assistive technology. |
+| Input and Textarea | Shared 6px corners, stronger input borders, placeholder, read-only, disabled, invalid and focus styling. Use 16px text on narrow screens. Textarea can resize vertically. |
+| Card | Standard 16px and compact 12px spacing, 8px corners, a semantic surface and a 1px border. Choose heading markup according to the surrounding page hierarchy. |
+| Label and Checkbox | Labels use the semantic label text style. Use `htmlFor` and the control ID where supported. Checkbox has distinct unchecked, checked, mixed and disabled states, with a 28px standard hit area and a 44px target on coarse pointers. |
+| Select | Default and small triggers, with placeholder, focus, invalid and disabled states. Use Radix option navigation, grouping and selection. Label the trigger and give options clear text. |
+| Badge | `neutral` (default), `primary`, `success`, `warning`, `danger`, and `info`. Use concise text to communicate meaning and 4px corners for all variants. |
+| Dialog | Modal focus containment, Escape and focus restoration through Radix. Provide a title, a description where useful, and a visible close action. Content scrolls within the viewport. The surface uses 12px corners and overlay elevation. |
+| Dropdown Menu | Actions, destructive actions, separators, checked and radio items, and nested menus. Use a named trigger and meaningful action labels. Select and Dropdown Menu use popover colors and floating elevation. |
+| Tabs | Default and line styles, horizontal and vertical orientation, and clear selected, hover, focus and disabled states. Both styles show a persistent 2px selection mark along the bottom or leading edge. Selection stays visible when focus moves away. Provide an accessible name for each tab list and keep tab panels associated through Radix. |
+
+Badge appearances pair `muted` with `foreground`, `primary` with `primary-foreground`, and each status background with its matching status foreground. Keep status mapping in the consuming feature so the primitive remains reusable.
+
+Pair validation colors with a text explanation and associate it with the control. Check keyboard focus, open and close behavior, disabled states, text resizing, touch targets and contrast in both themes. Preserve visibility in forced colors and respect reduced-motion preferences. Add future shadcn primitives only when a feature needs them and the developer approves. Preview registry changes, retain Orbit's customized files and review dependencies before generation.
+
+### Iconography
+
+Use Lucide React for general-purpose icons. Use a 1.75 stroke by default and a 2 stroke where small marks need additional clarity, such as checkmarks, mixed-state marks and control chevrons. Icons inherit `currentColor` from the surrounding text or a semantic color utility.
+
+| Role | Size at a 16px root | Tailwind utility |
+| --- | --- | --- |
+| Extra small | 12px | `size-3` |
+| Small and inline actions | 16px | `size-4` |
+| Navigation and toolbar | 20px | `size-5` |
+| Large and prominent actions | 24px | `size-6` |
+| Feedback | 32px | `size-8` |
+| Illustrative empty states | 40px | `size-10` |
+
+Keep the primary navigation mapping stable. Overview uses `LayoutDashboard`, My Issues `ListChecks`, Projects `FolderKanban`, All Issues `Layers`, Backlog `ListTodo`, Teams `Users`, and Settings `Settings`.
+
+| Action | Lucide icon | Action | Lucide icon |
+| --- | --- | --- | --- |
+| Create | `Plus` | Search | `Search` |
+| Filter | `ListFilter` | Sort | `ArrowDownUp` |
+| Edit | `Pencil` | Delete | `Trash2` |
+| More actions | `Ellipsis` | Archive | `Archive` |
+| Pin | `Pin` | Sign out | `LogOut` |
+
+Hide decorative icons from assistive technology with `aria-hidden="true"` on the SVG or its decorative container. Give icon-only controls action-specific names, such as “Close dialog”. Keep the hit target independent of the SVG size and use the approved 44px target on coarse pointers where appropriate. Use an explicit `size-*` class when overriding a primitive's SVG sizing. Button defaults to 16px inline icons and uses 12, 16, 20 or 24px for its extra-small, small, default or large icon variants. Badge defaults to 12px. Give the component a clear text or accessible name for the state or action the icon represents.
+
+### Interaction states
+
+- Use semantic surface and text colors for default and hover states. Keep selected and open states distinct through indicators such as the active navigation underline, a selected option checkmark, or an expanded trigger border. Preserve the applicable native or ARIA state, including `aria-current`, `aria-selected`, `aria-expanded` and `aria-pressed`.
+- Keep visible keyboard focus, including forced-colors fallbacks. Use native disabled controls and Radix's disabled options for unavailable actions. Use read-only fields for values that should remain focusable and selectable.
+- Mark invalid controls with `aria-invalid` and use meaningful feedback text linked with `aria-describedby` or `aria-errormessage` as appropriate. Maintain contrast in context and avoid relying on color alone.
+- Preserve Radix keyboard navigation, Escape behavior and focus restoration. A pressed control should retain immediate visual feedback when reduced motion disables movement. Cards and other passive content only need interaction states for controls inside them.
+
+A disabled `Button asChild` supports a single native button, native anchor, or React Router `Link` with passive JSX content such as text and icons. Set `disabled` or `aria-disabled` on `Button` itself. The disabled presentation discards activation handlers from Button and the child, retains accessible labelling and styling, and renders links without a destination. `disabled` removes the control from sequential focus, while `aria-disabled` alone can keep it available for keyboard discovery. Disabled composition uses a native host, so it cannot preserve behavior or internally generated content from an arbitrary custom child. Use a native Button or provide explicit passive content for that state.
+
+### Motion
+
+Use Tailwind's existing duration and easing utilities for motion. Scope transitions to the properties that change, usually color or opacity.
+
+| Duration | Timing | Use |
+| --- | --- | --- |
+| Instant | 0ms (`duration-0`) | Immediate updates and reduced-motion feedback |
+| Fast | 100ms (`duration-100`) | Subtle hover changes and floating surfaces fading out |
+| Default | 150ms (`duration-150`) | Ordinary control color changes |
+| Moderate | 200ms (`duration-200`) | Dialog, popper Select and Dropdown Menu entry fades |
+| Slow | 300ms (`duration-300`) | Larger interface transitions when justified |
+
+Use ease-out on entry and for ordinary controls, ease-in on exit, and ease-in-out for a justified transition with equal emphasis in both directions. Keep item-aligned Select immediate so its content stays aligned with the trigger. Gate non-essential motion with `motion-safe:` and keep focus, state indicators and keyboard interaction functional under `prefers-reduced-motion`. Keep `tw-animate-css` for enter and exit keyframes and `shadcn/tailwind.css` for state variants. The imports overlap on accordion keyframe names. The current build emits no accordion animation. Recheck the compiled height variables if an accordion is introduced.
+
+### Loading and feedback
+
+- Use `LoaderCircle` for short indeterminate waits when a spinner is useful. Pair it with a concise loading description and make the icon decorative when text already explains the state. For reduced motion, keep the description and use a static indicator.
+- A loading button keeps an understandable action label, prevents repeat submission and can use `aria-busy` while the action is running. Preserve focus when the action completes or fails. Use `aria-busy` on the affected region when content is being refreshed.
+- Use skeletons for predictable content shapes, with one loading description for the region. Hide decorative skeleton blocks from assistive technology and avoid pulsing under reduced motion. Use determinate progress only when measured progress is available. Prefer a named native `progress` element or a labelled progress bar with current, minimum and maximum values.
+- Pair success, warning, info and error with descriptive text and the corresponding semantic foreground and background colors. Use inline feedback for field errors and feedback that needs to remain visible. Reserve a polite status announcement for routine updates and an assertive announcement for urgent errors. Use toasts for brief supplemental feedback, with a reachable dismiss control when appropriate. Keep essential details and actions in the relevant view.
+
+### Development showcase
+
+Run `npm run dev` and open `/dev/design-system` to inspect the visual foundations and try the current components. The showcase includes the Orbit wordmark and tagline, color and type roles, spacing, dimensions, radii, elevation, iconography, all eleven UI primitives, PageHeader, and EmptyState. Chart swatches are marked provisional. Elevation samples reflect the current appearance, with light and dark token specifications shown for comparison.
+
+Use Settings → Personal Preferences → Appearance to compare Light, Dark, and System Default. Try the keyboard examples for Select, Tabs, Dialog and Dropdown Menu, then check the page at narrow widths with reduced motion and forced colors. The showcase uses existing component exports and temporary examples. Extend it alongside new shared primitives where a representative example helps review variants, states, or accessibility. Keep business behaviors and persistent demonstration records outside the showcase.
 
 ## Implementation Scope
 
@@ -3262,11 +3484,11 @@ Provide the following theme options:
 - Dark.
 - System Default.
 
-System Default should follow the operating system's
-preferred color scheme.
+System Default is selected when there is no valid saved preference and follows the operating system's preferred color scheme. Selecting Light or Dark keeps that appearance until the user changes the selection.
 
-Theme changes should apply immediately across
-the entire application.
+Theme selection is available exclusively in Settings → Personal Preferences → Appearance. Apply changes immediately across all routes and save automatically. Show the selected preference and the active Light or Dark appearance. If the browser cannot save, continue applying the choice for the current session and report the save failure.
+
+Step 9.5 uses a provisional radio group on the existing Settings page with an Appearance legend, visible keyboard focus and an announcement of the active appearance. The final Appearance interface belongs to the Settings feature milestone. See [Appearance provider](ARCHITECTURE.md#111-appearance-provider) for startup, persistence and how future profile preferences take precedence.
 
 Provide visual previews of the available themes
 where appropriate.

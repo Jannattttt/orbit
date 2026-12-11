@@ -52,8 +52,8 @@ const navigationItems = [
 export function WorkspaceLayout() {
   return (
     <div className="min-h-screen bg-background text-foreground">
-      <header className="border-b p-6">
-        <div className="mb-6 text-2xl font-bold">{APP_CONFIG.name}</div>
+      <header className="border-b p-4 md:p-6">
+        <div className="mb-6 font-heading text-page-title font-semibold">{APP_CONFIG.name}</div>
 
         <nav aria-label="Workspace navigation" className="flex flex-wrap gap-2">
           {navigationItems.map(({ label, path, icon: Icon }) => (
@@ -61,21 +61,21 @@ export function WorkspaceLayout() {
               key={path}
               to={path}
               className={({ isActive }) =>
-                `flex items-center gap-2 rounded-md px-3 py-2 text-sm ${
+                `flex min-w-0 max-w-full items-center gap-2 rounded-md px-3 py-2 text-body wrap-anywhere underline-offset-4 motion-safe:transition-colors motion-safe:duration-100 motion-safe:ease-out pointer-coarse:min-h-control-touch ${
                   isActive
-                    ? 'bg-accent font-medium text-accent-foreground'
+                    ? 'bg-accent font-medium text-accent-foreground underline'
                     : 'text-muted-foreground hover:bg-muted'
                 }`
               }
             >
-              <Icon size={18} aria-hidden="true" />
-              {label}
+              <Icon aria-hidden="true" className="size-5 shrink-0" strokeWidth={1.75} />
+              <span className="min-w-0">{label}</span>
             </NavLink>
           ))}
         </nav>
       </header>
 
-      <main className="p-6">
+      <main id="main-content" tabIndex={-1} className="min-w-0 p-4 md:p-6">
         <Outlet />
       </main>
     </div>

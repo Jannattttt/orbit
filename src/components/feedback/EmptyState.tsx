@@ -2,27 +2,36 @@ import type { ReactNode } from 'react';
 
 interface EmptyStateProps {
   title: string;
+  headingLevel?: 1 | 2;
   description?: string;
   icon?: ReactNode;
   action?: ReactNode;
 }
 
-export function EmptyState({ title, description, icon, action }: EmptyStateProps) {
+export function EmptyState({
+  title,
+  headingLevel = 2,
+  description,
+  icon,
+  action,
+}: EmptyStateProps) {
+  const Heading = headingLevel === 1 ? 'h1' : 'h2';
+
   return (
-    <div className="flex flex-col items-center justify-center gap-4 rounded-lg border border-dashed p-8 text-center">
+    <div className="flex min-w-0 max-w-full flex-col items-center justify-center gap-4 rounded-lg border border-dashed p-6 text-center wrap-anywhere md:p-8">
       {icon && (
         <div className="rounded-full bg-muted p-4 text-muted-foreground" aria-hidden="true">
           {icon}
         </div>
       )}
 
-      <div className="space-y-1">
-        <h2 className="text-lg font-semibold">{title}</h2>
+      <div className="max-w-full space-y-1">
+        <Heading className="font-heading text-section-heading font-semibold">{title}</Heading>
 
-        {description && <p className="max-w-sm text-sm text-muted-foreground">{description}</p>}
+        {description && <p className="max-w-sm text-body text-muted-foreground">{description}</p>}
       </div>
 
-      {action && <div>{action}</div>}
+      {action && <div className="max-w-full">{action}</div>}
     </div>
   );
 }

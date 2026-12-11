@@ -12,19 +12,19 @@ export function ProjectsPage() {
         description="Manage and track your workspace projects."
         actions={
           <Button onClick={() => alert('New project test')}>
-            <Plus size={16} aria-hidden="true" />
+            <Plus aria-hidden="true" className="size-4" strokeWidth={1.75} />
             New Project
           </Button>
         }
       />
 
       <EmptyState
-        icon={<FolderOpen size={32} />}
+        icon={<FolderOpen className="size-10" strokeWidth={1.75} />}
         title="No projects yet"
         description="Create your first project to start organizing your team's work."
         action={
           <Button variant="outline" onClick={() => alert('Create project test')}>
-            <Plus size={16} aria-hidden="true" />
+            <Plus aria-hidden="true" className="size-4" strokeWidth={1.75} />
             Create Project
           </Button>
         }
